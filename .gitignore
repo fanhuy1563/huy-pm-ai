@@ -83,3 +83,16 @@ factories/
 *.doc.*
 *.docs.*
 
+
+# --- Personal customization: confidentiality guards ---
+comms/drafts-private/
+*.confidential.*
+docs/**/customer-raw/
+**/customer-raw/
+reports/exports/*.xlsx
+reports/exports/*.docx
+reports/exports/*.pdf
+reports/exports/*.pptx
+.env*
+*.pem
+*.key

@@ -3,14 +3,9 @@
 
 # Your projects/workstreams
 projects:
-  - id: project-a
-    name: Project A
-    description: Your first project
-    active: true
-
-  - id: project-b
-    name: Project B
-    description: Your second project
+  - id: project-demo
+    name: Project Demo
+    description: Synthetic demo project (no real customer data). Replace or add real projects with aliases only.
     active: true
 
 # Folder paths (customize as needed)
@@ -23,6 +18,7 @@ paths:
   decisions: decisions
   blockers: blockers
   meetings: meetings
+  comms: comms          # customer communication drafts (English)
 
   reports: reports
   previews: reports/previews
@@ -30,6 +26,14 @@ paths:
   archive: _archive
   templates: _templates
   core: _core
+
+# Personal preferences (informational — read by Claude via identity.md rules)
+preferences:
+  timezone: Asia/Ho_Chi_Minh
+  output_language: vi            # default for notes, summaries, reports
+  customer_language: en          # /comms and any customer-facing text
+  confidentiality: aliases-only  # no real customer names, contract values, credentials, PII
+  git_auto_commit: false
 
 # Default behaviors
 defaults:
@@ -69,6 +73,10 @@ note_types:
     filename_pattern: "YYYY-MM-DD-{slug}.md"
     archive_on: resolved
     severity_values: [high, medium, low]
+    # Extension: /block also covers risks and dependencies (same folder, same filename pattern)
+    kind_values: [blocker, risk, dependency]   # default: blocker
+    probability_values: [high, medium, low]    # risks only
+    impact_values: [high, medium, low]         # risks only
 
   meeting:
     status_values: [active]
@@ -76,6 +84,13 @@ note_types:
     folder: meetings
     filename_pattern: "YYYY-MM-DD-{type}-{slug}.md"
     meeting_types: [sync, milestone, external]
+
+  comms:
+    status_values: [draft, sent]
+    requires_links: true
+    folder: "comms/{project}"
+    filename_pattern: "YYYY-MM-DD-{slug}.md"
+    language: en
 
   index:
     status_values: [active]
@@ -98,6 +113,14 @@ keywords:
     - can't proceed
     - dependency
     - need from
+    # Vietnamese
+    - bị chặn
+    - vướng
+    - đang chờ
+    - chờ phản hồi
+    - phụ thuộc
+    - rủi ro
+    - chưa thể
 
   decision_signals:
     - decided
@@ -105,6 +128,11 @@ keywords:
     - chose
     - selected
     - will use
+    # Vietnamese
+    - quyết định
+    - chốt
+    - thống nhất
+    - sẽ dùng
 
   shipped_signals:
     - shipped
@@ -113,6 +141,12 @@ keywords:
     - finished
     - merged
     - deployed
+    # Vietnamese
+    - hoàn thành
+    - đã xong
+    - đã deploy
+    - đã release
+    - đã merge
 
 # Tag taxonomy (AI-suggested, YAML-only)
 # Customize for your domain
@@ -157,3 +191,4 @@ templates:
   meeting: meeting.md
   index: index.md
   inbox: inbox.md
+  comms: comms.md

@@ -13,6 +13,10 @@ tags: []
 **Date**: {{date}}
 **Attendees**: {{attendees}}
 
+## Summary
+
+{{summary}}
+
 ## Agenda
 
 {{agenda}}

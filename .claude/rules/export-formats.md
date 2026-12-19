@@ -46,6 +46,8 @@ Not every skill maps to every format. Use what makes sense:
 | `/weekly` | Metrics sheet + Details sheet | Sprint retro report | Sprint summary | Sprint deck | Sprint reviews |
 | `/block` | Blocker tracker | — | — | — | Cross-team blocker visibility |
 | `/decide` | — | Decision record | Decision record | — | Audit trail |
+| `/comms` | — | Email/update draft (English) | — | — | Review before sending |
+| `/report`, `/today wrap` | Daily/weekly report tables | Daily/weekly report | Summary | — | Sharing with management |
 
 "—" means the format doesn't add value for that skill. If the user explicitly requests it anyway, generate it.
 

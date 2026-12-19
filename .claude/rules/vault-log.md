@@ -23,6 +23,7 @@ Each entry is an H2 with a consistent prefix for grep-ability:
 | `blocker` | `/block` or auto-detected blocker created |
 | `decision` | `/decide` or auto-detected decision created |
 | `meeting` | `/meet` processes meeting notes |
+| `comms` | `/comms` saves a customer communication draft |
 | `doc` | `/doc` creates or updates a document |
 | `inbox-capture` | `/inbox` captures a new item |
 | `inbox-route` | `/inbox` routes items to destinations |

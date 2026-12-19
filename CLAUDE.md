@@ -27,9 +27,9 @@ User types /command
 
 **Hooks** (`.claude/hooks/`):
 - `session-init.sh` — sets `$TODAY`, `$ACTIVE_PROJECTS`, `$DAILY_NOTE` on SessionStart
-- `auto-commit.sh` — auto-commits after Write/Edit on vault files (controlled by `GIT_AUTO_COMMIT` env var in `.claude/settings.json`)
+- `auto-commit.sh` — auto-commits after Write/Edit on vault files (controlled by `GIT_AUTO_COMMIT` env var in `.claude/settings.json`; **disabled in this vault** — commit via `/push`)
 
-**Permissions** (`.claude/settings.json`): Write/Edit allowed only in user content dirs (daily, docs, decisions, blockers, meetings, inbox, index, reports, _archive). Framework files require explicit approval.
+**Permissions** (`.claude/settings.json`): Write/Edit allowed only in user content dirs (daily, docs, decisions, blockers, meetings, comms, inbox, index, reports, _archive). Framework files require explicit approval.
 
 ## Structure
 
@@ -44,7 +44,7 @@ User types /command
 | `scripts/` | setup.sh, update.sh, release.sh (maintainer-only) |
 | `handbook/` | Framework documentation (maintainer-owned) |
 | `.github/workflows/` | PR labeler, changelog-on-merge, release-on-tag |
-| User content dirs | `00-inbox/`, `01-index/`, `daily/`, `docs/`, `decisions/`, `blockers/`, `meetings/`, `reports/`, `_archive/` |
+| User content dirs | `00-inbox/`, `01-index/`, `daily/`, `docs/`, `decisions/`, `blockers/`, `meetings/`, `comms/`, `reports/`, `_archive/` |
 
 ## Development Commands
 
@@ -86,7 +86,7 @@ Skills are invoked with `/skill-name` or automatically by Claude when relevant.
 | `progress` | `/progress` | Cross-project status synthesis |
 | `preview` | `/preview` | Render vault notes as styled HTML |
 | `report` | `/report` | Executive brief — business/user impact, plain language |
-| `block` | `/block` | Create blocker with severity/owner/due |
+| `block` | `/block` | Create blocker, risk or dependency with severity/owner/due and next action |
 | `decide` | `/decide` | Log decision with alternatives |
 | `doc` | `/doc` | Evidence-backed PRD/spec, stories, and validation |
 | `explain` | `/explain` | Adaptive explanations and first principles |
@@ -103,6 +103,7 @@ Skills are invoked with `/skill-name` or automatically by Claude when relevant.
 | `jira` | `/jira` | Jira integration via acli CLI |
 | `linear` | `/linear` | Linear issue tracking integration |
 | `notion` | `/notion` | Notion workspace sync, publish, pull |
+| `comms` | `/comms` | Draft customer-facing English emails, updates, follow-ups (draft only) |
 | `update` | `/update` | Check for and apply framework updates |
 | `onboard` | `/onboard` | Interactive setup + context loading |
 | `help` | `/help` | Command reference and workflow guide |
@@ -136,6 +137,17 @@ Skills use session task tools for progress visibility during multi-step operatio
 - Detect: blockers ("blocked", "stuck") | decisions ("decided", "chose") | shipped ("deployed", "merged")
 - Auto-archive on status change: resolved/shipped/superseded → `_archive/YYYY-MM/`
 - Critical blockers: due < 2 days → escalate
+
+## Personal Setup — AI PM Assistant (FPT Software PM)
+
+This vault is customized as a personal PM assistant. Full details: `MY_CUSTOMIZATIONS.md`.
+
+- **Language**: Vietnamese by default; **customer-facing text in English** (`/comms`). Rules: `.claude/rules/language-and-confidentiality.md`.
+- **Confidentiality**: never store real customer names, contract values, credentials or personal data. Use aliases and synthetic data.
+- **Git**: auto-commit disabled. Commit/push only via `/push` or on explicit request.
+- **5 core functions**: Project Status (`/daily`, `/progress`) · Risk & Blocker (`/block`: blocker/risk/dependency) · Meeting Intelligence (`/meet`, `/decide`) · Customer Communication (`/comms`) · PM Reporting (`/today wrap`, `/weekly`, `/report`, `--xlsx`/`--docx`).
+- **Jira**: off for now; record ticket keys manually (e.g. `DEMO-123`).
+- Default project: `project-demo` (synthetic).
 
 ## Output Style
 

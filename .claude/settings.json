@@ -18,7 +18,6 @@
       "Write(meetings/**)",
       "Write(00-inbox/**)",
       "Write(01-index/**)",
-
       "Write(reports/**)",
       "Write(_archive/**)",
       "Edit(daily/**)",
@@ -28,8 +27,9 @@
       "Edit(meetings/**)",
       "Edit(00-inbox/**)",
       "Edit(01-index/**)",
-
-      "Edit(reports/**)"
+      "Edit(reports/**)",
+      "Write(comms/**)",
+      "Edit(comms/**)"
     ],
     "deny": [
       "Write(.git/**)"
@@ -37,7 +37,7 @@
   },
   "env": {
     "VAULT_PATH": "${cwd}",
-    "GIT_AUTO_COMMIT": "true"
+    "GIT_AUTO_COMMIT": "false"
   },
   "hooks": {
     "SessionStart": [
